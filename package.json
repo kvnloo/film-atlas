@@ -1,0 +1,19 @@
+{
+  "name": "film-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "A film diary and watchlist on atlas-engine, with a What to watch tonight list limited to your streaming services.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "data": "node scripts/fetch-wikidata.mjs && node scripts/build-data.mjs",
+    "build": "node scripts/build-data.mjs && node vendor/atlas-engine/tools/bundle.mjs app dist",
+    "serve": "node vendor/atlas-engine/tools/serve.mjs dist 8810",
+    "vendor": "bash scripts/vendor-engine.sh",
+    "proof": "node scripts/proof.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

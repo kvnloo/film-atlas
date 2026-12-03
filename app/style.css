@@ -1,0 +1,90 @@
+/* Film Atlas: the journal nav in the header and the journal panel (Tonight, Diary, Watchlist, Lists, Settings, Log).
+   Built on the engine's tokens (--panel, --line2, --ink, --mute, --acc). Phone: the panel covers the atlas under the
+   header. Wide (900px+): it sits on the left; the engine's sheet keeps the right. */
+.fa-nav { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.fa-nav::-webkit-scrollbar { display: none; }
+.fa-nav button { flex: none; min-height: 32px; padding: 5px 9px; border-radius: 999px; border: 1px solid transparent; background: none; color: #cfcac0;
+  font: 500 12.5px "Instrument Sans", sans-serif; display: inline-flex; align-items: center; }
+.fa-nav button.on { background: var(--panel); border-color: var(--line2); color: var(--ink); }
+.fa-nav button[data-p="tonight"] { color: var(--acc); }
+.row1 .motion { flex: none; }
+@media (max-width: 899px) { html.fa-panel-open .rail { visibility: hidden; } }
+@media (min-width: 900px) { html.fa-panel-open .rail { left: 404px; } }
+@media (max-width: 479px) { .row1 .brand b, .row1 .brand small { display: none; } .row1 .motion span { display: none; } }
+
+.fa { position: fixed; z-index: 5; left: 0; right: 0; top: calc(var(--sat) + 52px); bottom: 0; display: flex; flex-direction: column;
+  background: var(--panel); border-top: 1px solid var(--line2); border-radius: 18px 18px 0 0; color: var(--ink); box-shadow: 0 -12px 40px rgba(0, 0, 0, .45); }
+.fa[hidden] { display: none; }
+.fa header { display: flex; align-items: center; gap: 8px; padding: 12px 14px 8px 18px; border-bottom: 1px solid var(--line); }
+.fa h2 { margin: 0; flex: 1; font: 15px "Archivo Black", sans-serif; letter-spacing: .01em; }
+.fa-x, .fa-x2 { min-width: 36px; min-height: 36px; border-radius: 50%; border: 0; background: none; color: var(--mute); font-size: 22px; line-height: 1; }
+.fa-x2 { min-width: 30px; min-height: 30px; font-size: 18px; margin-left: auto; }
+.fa-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px calc(var(--sab) + 24px); font: 14px/1.45 "Instrument Sans", sans-serif; }
+.fa-body h3 { margin: 18px 0 8px; font: 600 13px "Instrument Sans", sans-serif; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
+.fa-body h3 small { font: 11px "IBM Plex Mono", monospace; text-transform: none; letter-spacing: 0; }
+.fa-note, .fa-muted { color: var(--mute); font-size: 13px; margin: 6px 0 10px; }
+.fa-note a { color: var(--acc); }
+.fa-empty { color: var(--mute); padding: 28px 4px; text-align: center; }
+.fa-list { list-style: none; margin: 0; padding: 0; }
+.fa-list > li { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 11px 2px; border-bottom: 1px solid var(--line); }
+.fa-picks { counter-reset: pick; }
+.fa-picks > li { padding-left: 30px; }
+.fa-picks > li::before { counter-increment: pick; content: counter(pick); position: absolute; left: 2px; top: 13px; font: 12px "IBM Plex Mono", monospace; color: var(--mute); }
+.fa-open { flex: 1 1 60%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.fa-open b { font: 600 15px "Instrument Sans", sans-serif; }
+.fa-open small { font: 11.5px "IBM Plex Mono", monospace; color: var(--mute); }
+.why { flex-basis: 100%; margin: 0; font-size: 13px; color: #d9d3c6; }
+.fa-on { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.svc { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel2); color: var(--ink); font: 500 12px "Instrument Sans", sans-serif; text-decoration: none; }
+.svc-netflix { border-color: #8c2a2a; } .svc-prime { border-color: #2a5f8c; } .svc-hulu { border-color: #2a8c55; }
+.svc-disney { border-color: #3a4a9c; } .svc-youtube { border-color: #9c3a3a; } .svc-plex { border-color: #9c7a2a; }
+.fa-btn { min-height: 34px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line2); background: var(--panel2); color: var(--ink); font: 500 13px "Instrument Sans", sans-serif; cursor: pointer; }
+.fa-btn.on { border-color: var(--acc); color: var(--acc); }
+.fa-primary { background: var(--acc); border-color: var(--acc); color: #0d1112; font-weight: 600; }
+.fa-btn:active, .chip:active { transform: scale(.96); }
+.fa-svcs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+.fa-svcs .chip { min-height: 32px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line2); background: none; color: var(--mute); font: 500 12.5px "Instrument Sans", sans-serif; text-decoration: line-through; }
+.fa-svcs .chip.on { background: color-mix(in srgb, var(--acc) 16%, transparent); border-color: var(--acc); color: var(--ink); text-decoration: none; }
+.fa-month { text-transform: none !important; letter-spacing: 0 !important; color: var(--ink) !important; font: 15px "Archivo Black", sans-serif !important; }
+.fa-diary .day { width: 28px; flex: none; font: 600 18px "IBM Plex Mono", monospace; color: var(--mute); text-align: center; }
+.st { color: #f2c14e; font-size: 13px; white-space: nowrap; }
+.lk { color: #ff6b7d; }
+.fa-diary q, .fa-entries q { flex-basis: 100%; display: block; color: #d9d3c6; font-style: italic; font-size: 13px; padding-left: 38px; }
+.fa-diary q::before, .fa-diary q::after, .fa-entries q::before, .fa-entries q::after { content: none; }
+.fa-form { display: flex; flex-direction: column; gap: 12px; }
+.fa-form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--mute); }
+.fa-form input[type="date"], .fa-form textarea, .fa-form input[name="name"] { font: 16px "Instrument Sans", sans-serif; color: var(--ink); background: var(--panel2); border: 1px solid var(--line2); border-radius: 10px; padding: 9px 10px; color-scheme: dark; }
+.fa-form textarea { resize: vertical; }
+.fa-inline { flex-direction: row; flex-wrap: wrap; } .fa-inline input { flex: 1; min-width: 0; }
+.fa-stars { display: flex; align-items: center; gap: 12px; }
+.fa-stars input { flex: 1; accent-color: #f2c14e; } .fa-stars output { min-width: 84px; color: #f2c14e; font-size: 16px; }
+.fa-like { flex-direction: row !important; align-items: center; color: var(--ink) !important; font-size: 14px !important; }
+.fa-like input { width: 20px; height: 20px; accent-color: #ff6b7d; }
+.fa-err { color: #ff8f80; margin: 0; min-height: 1em; font-size: 13px; flex-basis: 100%; }
+.fa-logfilm b { font: 600 17px "Instrument Sans", sans-serif; }
+.fa-switches li { justify-content: space-between; }
+.fa-switches small { flex-basis: 100%; color: var(--mute); font-size: 12px; padding-left: 50px; }
+.sw { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sw i { width: 38px; height: 22px; border-radius: 11px; background: var(--line2); position: relative; transition: background .2s var(--ease); }
+.sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); transition: transform .2s var(--spring); }
+.sw input:checked + i { background: var(--acc); } .sw input:checked + i::after { transform: translateX(16px); }
+.sw input:focus-visible + i { outline: 2px solid var(--acc); outline-offset: 2px; }
+.fa-out { white-space: pre-line; font-size: 13px; color: var(--ink); }
+.fa-lst h3 { color: var(--ink) !important; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+/* the engine's film card */
+.fa-card p { margin: 4px 0; }
+.fa-card h4 { margin: 14px 0 6px; }
+.fa-facts { font: 12px "IBM Plex Mono", monospace; color: var(--mute); }
+.fa-genres { display: flex; flex-wrap: wrap; gap: 5px; }
+.fa-genres span { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line2); font-size: 12px; color: #d9d3c6; }
+.fa-entries { list-style: none; padding: 0; margin: 0; } .fa-entries li { padding: 4px 0; }
+.fa-entries time { font: 12px "IBM Plex Mono", monospace; color: var(--mute); margin-right: 6px; }
+.fa-acts { margin-top: 14px; } .fa-acts select { max-width: 160px; }
+.fa-attr { margin-top: 26px; font-size: 11.5px; color: #6f6c65; }
+
+@media (min-width: 900px) {
+  .fa { left: 12px; right: auto; top: 60px; bottom: 12px; width: 380px; border: 1px solid var(--line2); border-radius: 20px; }
+  .fa-nav { margin-left: 18px; }
+}
