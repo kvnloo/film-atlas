@@ -1,0 +1,11 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/film/:slug*", "destination": "/index.html" },
+    { "source": "/room/:code*", "destination": "/index.html" },
+    { "source": "/playlist/:id*", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+  ]
+}

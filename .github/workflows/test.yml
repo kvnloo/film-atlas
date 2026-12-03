@@ -1,0 +1,20 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax check
+        run: find app/lib app/*.js scripts -name '*.js' -o -name '*.mjs' | grep -v '^app/engine' | xargs -n1 node --check
+      - name: Unit tests
+        run: npm test
+      - name: Snapshot rebuilds byte-identical
+        run: node scripts/build-data.mjs && git diff --exit-code app/data/films.json

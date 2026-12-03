@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.env*
+!.env.example
+# a personal Letterboxd export or diary backup never goes in git
+*.csv
+film-atlas-*.json
