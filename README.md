@@ -3,7 +3,9 @@
 Log the films you watch, keep a diary and a watchlist, and find what to watch tonight on the streaming services you
 pay for. Every film sits on an explorable atlas built with [atlas-engine](https://github.com/kvnloo/atlas-engine).
 
-Live: https://film-atlas.vercel.app
+Live: https://film-atlas-snowy.vercel.app (Settings: https://film-atlas-snowy.vercel.app/?p=settings)
+
+Proof of the live site at each release: `proof/<sha>/` (screenshots at 390x844 and 1440x900 plus `readback.json`).
 
 ## What it does
 

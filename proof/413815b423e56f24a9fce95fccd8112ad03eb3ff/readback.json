@@ -1,0 +1,960 @@
+{
+  "url": "https://film-atlas-snowy.vercel.app/",
+  "at": "2026-12-03T20:02:39.952Z",
+  "provider_source": "Wikidata streaming catalogue ids (P1874 Netflix, P8055/P14440 Prime Video, P6466 Hulu, P7595 Disney+, P1651 YouTube). They record that a service lists the title; they are not TMDB/JustWatch US flatrate data, because no TMDB key was available.",
+  "runs": [
+    {
+      "viewport": "390x844",
+      "http": {
+        "page": 200,
+        "data": 200
+      },
+      "films": 6458,
+      "logged": [
+        {
+          "film": "Q1193261",
+          "date": "2026-12-03",
+          "rating": 4.5,
+          "liked": true,
+          "review": "Demo entry for the proof run."
+        }
+      ],
+      "watchlist": [
+        "Q1131173"
+      ],
+      "services_before": [
+        "netflix",
+        "prime",
+        "hulu",
+        "disney",
+        "youtube",
+        "plex"
+      ],
+      "picks_before": [
+        {
+          "id": "Q1131173",
+          "name": "Suddenly, Last Summer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · also from the 1950s · on your watchlist · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q200299",
+          "name": "All About Eve",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · also from the 1950s · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q4430",
+          "name": "Cleopatra",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz",
+          "services": [
+            "disney",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q463832",
+          "name": "The Insider",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q382307",
+          "name": "Gilda",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "prime",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q1347783",
+          "name": "Niagara",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "prime"
+          ]
+        },
+        {
+          "id": "Q472600",
+          "name": "The Diving Bell and the Butterfly",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q1214303",
+          "name": "The Lady from Shanghai",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "prime",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q663528",
+          "name": "Searching for Bobby Fischer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q22001133",
+          "name": "The Favourite",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q16028723",
+          "name": "Mr. Turner",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "Q59318",
+          "name": "Johnny Guitar",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q22350767",
+          "name": "Jackie",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "Q22908422",
+          "name": "First They Killed My Father",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "Q56419916",
+          "name": "Just Mercy",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q83656",
+          "name": "Kinsey",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q780350",
+          "name": "Viva Zapata!",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q3381163",
+          "name": "Philomena",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q25136465",
+          "name": "Stronger",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q610339",
+          "name": "Antwone Fisher",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q25136220",
+          "name": "Fences",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "netflix",
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q1166180",
+          "name": "Julia",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q20022670",
+          "name": "The Birth of a Nation",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "Q23755544",
+          "name": "Hidden Figures",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix",
+            "disney"
+          ]
+        }
+      ],
+      "services_after": [
+        "prime",
+        "hulu",
+        "disney",
+        "youtube",
+        "plex"
+      ],
+      "picks_after": [
+        {
+          "id": "Q1131173",
+          "name": "Suddenly, Last Summer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · also from the 1950s · on your watchlist · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q200299",
+          "name": "All About Eve",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · also from the 1950s · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q4430",
+          "name": "Cleopatra",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz",
+          "services": [
+            "disney",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q463832",
+          "name": "The Insider",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q382307",
+          "name": "Gilda",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "prime",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q1347783",
+          "name": "Niagara",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "prime"
+          ]
+        },
+        {
+          "id": "Q472600",
+          "name": "The Diving Bell and the Butterfly",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q1214303",
+          "name": "The Lady from Shanghai",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "prime",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q663528",
+          "name": "Searching for Bobby Fischer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q22001133",
+          "name": "The Favourite",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q59318",
+          "name": "Johnny Guitar",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q83656",
+          "name": "Kinsey",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q780350",
+          "name": "Viva Zapata!",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q3381163",
+          "name": "Philomena",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q25136465",
+          "name": "Stronger",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q610339",
+          "name": "Antwone Fisher",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q25136220",
+          "name": "Fences",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q1166180",
+          "name": "Julia",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q23755544",
+          "name": "Hidden Figures",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q27703147",
+          "name": "Goodbye Christopher Robin",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q728485",
+          "name": "The Asphalt Jungle",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q810441",
+          "name": "Basquiat",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q67171095",
+          "name": "The Electrical Life of Louis Wain",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "prime"
+          ]
+        },
+        {
+          "id": "Q1197022",
+          "name": "The Spy Who Came in from the Cold",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares drama + spy · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        }
+      ],
+      "stored_services": {
+        "netflix": false,
+        "prime": true,
+        "hulu": true,
+        "disney": true,
+        "youtube": true,
+        "plex": true
+      },
+      "page_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "http": {
+        "page": 200,
+        "data": 200
+      },
+      "films": 6458,
+      "logged": [
+        {
+          "film": "Q1193261",
+          "date": "2026-12-03",
+          "rating": 4.5,
+          "liked": true,
+          "review": "Demo entry for the proof run."
+        }
+      ],
+      "watchlist": [
+        "Q1131173"
+      ],
+      "services_before": [
+        "netflix",
+        "prime",
+        "hulu",
+        "disney",
+        "youtube",
+        "plex"
+      ],
+      "picks_before": [
+        {
+          "id": "Q1131173",
+          "name": "Suddenly, Last Summer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · also from the 1950s · on your watchlist · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q200299",
+          "name": "All About Eve",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · also from the 1950s · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q4430",
+          "name": "Cleopatra",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz",
+          "services": [
+            "disney",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q463832",
+          "name": "The Insider",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q382307",
+          "name": "Gilda",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "prime",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q1347783",
+          "name": "Niagara",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "prime"
+          ]
+        },
+        {
+          "id": "Q472600",
+          "name": "The Diving Bell and the Butterfly",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q1214303",
+          "name": "The Lady from Shanghai",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "prime",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q663528",
+          "name": "Searching for Bobby Fischer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q22001133",
+          "name": "The Favourite",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q16028723",
+          "name": "Mr. Turner",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "Q59318",
+          "name": "Johnny Guitar",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q22350767",
+          "name": "Jackie",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "Q22908422",
+          "name": "First They Killed My Father",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "Q56419916",
+          "name": "Just Mercy",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q83656",
+          "name": "Kinsey",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q780350",
+          "name": "Viva Zapata!",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q3381163",
+          "name": "Philomena",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q25136465",
+          "name": "Stronger",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q610339",
+          "name": "Antwone Fisher",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q25136220",
+          "name": "Fences",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "netflix",
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q1166180",
+          "name": "Julia",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q20022670",
+          "name": "The Birth of a Nation",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "Q23755544",
+          "name": "Hidden Figures",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "netflix",
+            "disney"
+          ]
+        }
+      ],
+      "services_after": [
+        "prime",
+        "hulu",
+        "disney",
+        "youtube",
+        "plex"
+      ],
+      "picks_after": [
+        {
+          "id": "Q1131173",
+          "name": "Suddenly, Last Summer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · also from the 1950s · on your watchlist · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q200299",
+          "name": "All About Eve",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · also from the 1950s · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q4430",
+          "name": "Cleopatra",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz",
+          "services": [
+            "disney",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q463832",
+          "name": "The Insider",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q382307",
+          "name": "Gilda",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "prime",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q1347783",
+          "name": "Niagara",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "prime"
+          ]
+        },
+        {
+          "id": "Q472600",
+          "name": "The Diving Bell and the Butterfly",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q1214303",
+          "name": "The Lady from Shanghai",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "prime",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q663528",
+          "name": "Searching for Bobby Fischer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q22001133",
+          "name": "The Favourite",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q59318",
+          "name": "Johnny Guitar",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q83656",
+          "name": "Kinsey",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q780350",
+          "name": "Viva Zapata!",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q3381163",
+          "name": "Philomena",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q25136465",
+          "name": "Stronger",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q610339",
+          "name": "Antwone Fisher",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q25136220",
+          "name": "Fences",
+          "reason": "Because you gave ★★★★½ to 5 Fingers",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q1166180",
+          "name": "Julia",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q23755544",
+          "name": "Hidden Figures",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney"
+          ]
+        },
+        {
+          "id": "Q27703147",
+          "name": "Goodbye Christopher Robin",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "disney",
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q728485",
+          "name": "The Asphalt Jungle",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        },
+        {
+          "id": "Q810441",
+          "name": "Basquiat",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "hulu"
+          ]
+        },
+        {
+          "id": "Q67171095",
+          "name": "The Electrical Life of Louis Wain",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama",
+          "services": [
+            "prime"
+          ]
+        },
+        {
+          "id": "Q1197022",
+          "name": "The Spy Who Came in from the Cold",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares drama + spy · rent or buy",
+          "services": [
+            "youtube"
+          ]
+        }
+      ],
+      "stored_services": {
+        "netflix": false,
+        "prime": true,
+        "hulu": true,
+        "disney": true,
+        "youtube": true,
+        "plex": true
+      },
+      "page_errors": []
+    }
+  ],
+  "raw_provider_rows": {
+    "endpoint": "https://query.wikidata.org/sparql",
+    "status": 200,
+    "rows": [
+      {
+        "f": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q4430"
+        },
+        "label": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Cleopatra"
+        },
+        "netflix": {
+          "type": "literal",
+          "value": "60011693"
+        },
+        "disney": {
+          "type": "literal",
+          "value": "e6Itr0xV9FMg"
+        },
+        "youtube": {
+          "type": "literal",
+          "value": "CRVTWcWIPP4"
+        }
+      },
+      {
+        "f": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q200299"
+        },
+        "label": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "All About Eve"
+        },
+        "netflix": {
+          "type": "literal",
+          "value": "242142"
+        },
+        "youtube": {
+          "type": "literal",
+          "value": "Fpx_ABqeJfA"
+        }
+      },
+      {
+        "f": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q1131173"
+        },
+        "label": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Suddenly, Last Summer"
+        },
+        "netflix": {
+          "type": "literal",
+          "value": "60001949"
+        },
+        "youtube": {
+          "type": "literal",
+          "value": "skVWLx9_Eic"
+        }
+      }
+    ]
+  },
+  "failures": [],
+  "pass": true
+}
