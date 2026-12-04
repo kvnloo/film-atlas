@@ -7,7 +7,7 @@ import { makeAdapter } from "../app/adapter.js";
 import { parseCSV, importLetterboxd, kindOf } from "../app/lib/letterboxd.js";
 import { buildItems, toItem } from "../scripts/build-data.mjs";
 import * as J from "../app/lib/journal.js";
-import { SERVICES } from "../app/lib/services.js";
+import { SERVICES, KINDS } from "../app/lib/services.js";
 import { FILMS } from "./fixtures.mjs";
 
 test("CSV parser handles quotes, commas and newlines inside fields", () => {
@@ -38,7 +38,8 @@ test("snapshot builder: genre family, decade, director rings and service links f
   const t = toItem(row);
   assert.deepEqual(t.path, [["scifi", "Sci-fi & Fantasy"], ["d2010", "2010s"], ["Q9", "Bo Renn"]]);
   assert.deepEqual(t.m, { year: 2014, runtime: 118, critic: 81, pop: 80 });
-  assert.equal(t.on.netflix, "https://www.netflix.com/title/80202020");
+  // without a TMDB row, a catalogue id is a listing, not verified streaming
+  assert.deepEqual(t.on.netflix, { href: "https://www.netflix.com/title/80202020", kind: "listed" });
   // a DVD-era Netflix id does not mean it streams
   assert.equal(toItem({ ...row, P1874: "60031236" }).on.netflix, undefined);
   assert.deepEqual(t.genres, ["drama", "science fiction"]);
@@ -56,10 +57,15 @@ test("the shipped snapshot fits the engine's adapter contract", () => {
   assert.ok(snap.items.length >= 3000, `${snap.items.length} films`);
 });
 
-test("the snapshot lists films on every catalogue service, with links to the title", () => {
+test("the snapshot lists films on every catalogue service, with links and a known offer kind", () => {
   for (const s of SERVICES.filter((x) => !x.connect)) {
     const on = snap.items.filter((t) => t.on[s.id]);
     assert.ok(on.length >= 10, `${s.name}: ${on.length}`);
-    assert.ok(on.every((t) => t.on[s.id].startsWith("https://")));
+    assert.ok(on.every((t) => t.on[s.id].href.startsWith("https://") && t.on[s.id].kind in KINDS));
   }
+});
+
+test("without TMDB data, no film claims verified streaming", () => {
+  if (snap.sources.tmdb) return; // with TMDB, verified offers are the point
+  assert.ok(snap.items.every((t) => Object.values(t.on).every((o) => o.kind === "listed" || o.kind === "rent")));
 });

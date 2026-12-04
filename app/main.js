@@ -6,13 +6,13 @@ import { neighbours } from "./engine/src/core/similar.js";
 import { esc, toast } from "./engine/src/ui/dom.js";
 import { makeAdapter } from "./adapter.js";
 import * as J from "./lib/journal.js";
-import { SERVICES, byService, streamsOn } from "./lib/services.js";
+import { SERVICES, KINDS, offersOn, serviceCounts } from "./lib/services.js";
 import { tonight } from "./lib/taste.js";
 import { importLetterboxd, kindOf } from "./lib/letterboxd.js";
 
 const KEY = "film-atlas-journal", PICKS_KEY = "film-atlas-picks";
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-let journal = J.load(read(KEY)), api = null, films = [], byId = new Map(), snapshot = "";
+let journal = J.load(read(KEY)), api = null, films = [], byId = new Map(), meta = { built: "", sources: {} };
 const liked = () => api?.state.picks ?? new Set(read(PICKS_KEY) ?? []);
 const today = () => new Date().toISOString().slice(0, 10);
 const VIEWS = { tonight: "What to watch tonight", diary: "Diary", watchlist: "Watchlist", lists: "Lists", settings: "Settings", log: "Log a film" };
@@ -31,13 +31,14 @@ function setLike(id, on) {
 }
 
 // ---- markup ----------------------------------------------------------------------------------------------------
-const badge = (s) => `<a class="svc svc-${s.id}" href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.name)}${s.rent ? " · rent" : ""} ↗</a>`;
+const badge = (s) => `<a class="svc svc-${s.id} k-${s.kind}" href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.name)}${KINDS[s.kind].label ? ` · ${KINDS[s.kind].label}` : ""} ↗</a>`;
+const pickRow = (p) => `<li data-film="${esc(p.film.id)}" data-services="${p.streams.map((s) => s.id).join(" ")}" data-kinds="${p.streams.map((s) => `${s.id}:${s.kind}`).join(" ")}">${title(p.film)}<p class="why">${esc(p.reason)}</p><p class="fa-on">${p.streams.map(badge).join("")}</p>${watchBtn(p.film.id)}</li>`;
 const title = (f) => `<button class="fa-open" data-open="${esc(f.id)}"><b>${esc(f.name)}</b><small>${esc(f.sub)}</small></button>`;
 const watchBtn = (id) => { const on = journal.watchlist.includes(id); return `<button class="fa-btn${on ? " on" : ""}" data-fa="watch" data-id="${esc(id)}" aria-pressed="${on}">${on ? "✓ Watchlist" : "+ Watchlist"}</button>`; };
 
 function filmCard(t) {
   const r = J.ratingOf(journal, t.id), entries = journal.log.filter((e) => e.film === t.id).sort((a, b) => b.date.localeCompare(a.date));
-  const streams = streamsOn(t, journal.services);
+  const streams = offersOn(t, journal.services);
   const elsewhere = SERVICES.filter((s) => t.on?.[s.id] && !journal.services[s.id]).map((s) => s.name);
   const facts = [t.m.year, t.m.runtime && `${t.m.runtime} min`, t.critics?.mc != null && `Metacritic ${t.critics.mc}`, t.critics?.rt != null && `Rotten Tomatoes ${t.critics.rt}%`].filter(Boolean);
   const inLists = journal.lists.filter((l) => l.films.includes(t.id));
@@ -55,11 +56,12 @@ function filmCard(t) {
 }
 
 function tonightView() {
-  const picks = tonight({ films, journal, liked: liked(), neighbours, k: 24 });
+  const { picks, rentals } = tonight({ films, journal, liked: liked(), neighbours, k: 24 });
   const svc = SERVICES.map((s) => `<button class="chip${journal.services[s.id] ? " on" : ""}" data-svc="${s.id}" aria-pressed="${!!journal.services[s.id]}">${esc(s.name)}</button>`).join("");
   return `<div class="fa-svcs" role="group" aria-label="Your services">${svc}</div>
-    <p class="fa-note">${journal.log.length ? "Ranked by how close each film sits to the ones you rated well or liked." : "Log a few films and this list tunes itself to your taste."} Only films on the services you switched on.</p>
-    ${picks.length ? `<ol class="fa-list fa-picks">${picks.map((p) => `<li data-film="${esc(p.film.id)}" data-services="${p.streams.map((s) => s.id).join(" ")}">${title(p.film)}<p class="why">${esc(p.reason)}</p><p class="fa-on">${p.streams.map(badge).join("")}</p>${watchBtn(p.film.id)}</li>`).join("")}</ol>` : `<p class="fa-empty">Nothing to watch on these services. Switch one on above.</p>`}`;
+    <p class="fa-note">${journal.log.length ? "Ranked by how close each film sits to the ones you rated well or liked." : "Log a few films and this list tunes itself to your taste."} ${meta.sources.tmdb ? "Only films included with the services you switched on (US, via JustWatch)." : "Only films listed on the services you switched on; not yet verified as streaming in the US."}</p>
+    ${picks.length ? `<ol class="fa-list fa-picks">${picks.map(pickRow).join("")}</ol>` : `<p class="fa-empty">Nothing to watch on these services. Switch one on above.</p>`}
+    ${rentals.length ? `<h3>Rent elsewhere</h3><p class="fa-note">Close to your taste, but only to rent or buy. Not counted above.</p><ol class="fa-list fa-rent">${rentals.map(pickRow).join("")}</ol>` : ""}`;
 }
 
 function diaryView() {
@@ -72,7 +74,7 @@ function diaryView() {
 function watchlistView() {
   const rows = journal.watchlist.map((id) => byId.get(id)).filter(Boolean);
   if (!rows.length) return `<p class="fa-empty">Nothing on your watchlist. Tap <b>+ Watchlist</b> on any film.</p>`;
-  return `<ul class="fa-list">${rows.map((f) => { const s = streamsOn(f, journal.services); return `<li data-film="${esc(f.id)}">${title(f)}<p class="fa-on">${s.length ? s.map(badge).join("") : `<span class="fa-muted">Not on your services</span>`}</p>${watchBtn(f.id)}</li>`; }).join("")}</ul>`;
+  return `<ul class="fa-list">${rows.map((f) => { const s = offersOn(f, journal.services); return `<li data-film="${esc(f.id)}">${title(f)}<p class="fa-on">${s.length ? s.map(badge).join("") : `<span class="fa-muted">Not on your services</span>`}</p>${watchBtn(f.id)}</li>`; }).join("")}</ul>`;
 }
 
 function listsView() {
@@ -84,7 +86,7 @@ function listsView() {
 function settingsView() {
   return `<h3>Your streaming services</h3>
     <p class="fa-note">Seeded from the apps on your TV. Switch off what you don't pay for; Tonight and the atlas follow.</p>
-    <ul class="fa-list fa-switches">${SERVICES.map((s) => { const n = films.filter((f) => f.on?.[s.id]).length; return `<li><label class="sw"><input type="checkbox" data-svc="${s.id}" ${journal.services[s.id] ? "checked" : ""} /><i></i><b>${esc(s.name)}</b></label><small>${s.connect ? "Not connected: no Plex server is linked, so Plex adds no films yet." : `${n.toLocaleString()} films. ${esc(s.note)}.`}</small></li>`; }).join("")}</ul>
+    <ul class="fa-list fa-switches">${SERVICES.map((s) => `<li><label class="sw"><input type="checkbox" data-svc="${s.id}" ${journal.services[s.id] ? "checked" : ""} /><i></i><b>${esc(s.name)}</b></label><small>${s.connect ? "Not connected: no Plex server is linked, so Plex adds no films yet." : esc(countLine(serviceCounts(films, s.id)))}</small></li>`).join("")}</ul>
     <h3>Import from Letterboxd</h3>
     <p class="fa-note">Export your data on Letterboxd, then pick diary.csv, ratings.csv and/or watchlist.csv. Films match by title and year. Everything stays in this browser.</p>
     <input type="file" id="fa-import" accept=".csv,text/csv" multiple aria-label="Letterboxd CSV files" />
@@ -93,7 +95,17 @@ function settingsView() {
     <p class="fa-note">${journal.log.length} diary entries, ${journal.watchlist.length} on the watchlist, ${journal.lists.length} lists, ${liked().size} liked. Stored only in this browser.</p>
     <div class="acts"><button class="fa-btn" data-fa="export">Download a backup</button><button class="fa-btn" data-fa="wipe">Clear everything</button></div>
     <h3>Sources</h3>
-    <p class="fa-note">Films, directors, genres, runtimes, critic scores and streaming catalogue ids: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0), snapshot ${esc(snapshot)}. A catalogue id means the service has a page for the film. It is not live US subscription data (that needs a TMDB key, not set up yet), so a pick can be gone or rent-only. Not affiliated with Letterboxd, TMDB, JustWatch or any service shown.</p>`;
+    <p class="fa-note">Films, directors, genres, runtimes, critic scores and streaming catalogue ids: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0), snapshot ${esc(meta.built)}.</p>
+    ${meta.sources.tmdb
+      ? `<p class="fa-note">Where to watch in the US: <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>, via the <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> API (${esc(meta.sources.tmdb.replace(/^.*snapshot /, "snapshot "))}). This product uses the TMDB API but is not endorsed or certified by TMDB. Films TMDB does not know fall back to catalogue ids, marked "listed".</p>`
+      : `<p class="fa-note">Where to watch: Wikidata catalogue ids only. A "listed" film has a page on that service; it is not verified US streaming, so it can be gone or rent-only. US subscription data from TMDB is not set up in this build.</p>`}
+    <p class="fa-note">Not affiliated with Letterboxd, TMDB, JustWatch or any service shown.</p>`;
+}
+
+// "412 included · 30 free · 759 listed, not verified · 1,430 to rent", skipping zeros.
+function countLine(n) {
+  const parts = [[n.flatrate, "included"], [n.free, "free"], [n.listed, "listed, not verified"], [n.rent, "to rent or buy"]].filter(([x]) => x);
+  return parts.length ? parts.map(([x, w]) => `${x.toLocaleString()} ${w}`).join(" · ") : "No films";
 }
 
 function logView(id) {
@@ -208,7 +220,7 @@ async function importFiles(list) {
 const adapter = makeAdapter({ journal: () => journal, card: (t) => filmCard(t) });
 api = await createAtlasApp({ root: document.body, adapter });
 films = api.all.filter((t) => t.src !== "mine"); byId = new Map(films.map((t) => [t.id, t]));
-snapshot = await fetch("data/films.json", { cache: "force-cache" }).then((r) => r.json()).then((c) => c.built).catch(() => "");
+meta = await fetch("data/films.json", { cache: "force-cache" }).then((r) => r.json()).then((c) => ({ built: c.built, sources: c.sources ?? {} })).catch(() => meta);
 document.querySelector(".row1 .brand").insertAdjacentHTML("afterend", `<nav class="fa-nav" aria-label="Your films">${["tonight", "diary", "watchlist", "lists"].map((p) => `<button data-p="${p}">${{ tonight: "Tonight", diary: "Diary", watchlist: "Watchlist", lists: "Lists" }[p]}</button>`).join("")}<button data-p="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M10 6.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm7 3.2-.1-1.2 1.6-1.3-1.6-2.8-2 .7a6 6 0 0 0-2-1.2L12.5 2h-3.2l-.4 2a6 6 0 0 0-2 1.2l-2-.7-1.6 2.8 1.6 1.3a6 6 0 0 0 0 2.4l-1.6 1.3 1.6 2.8 2-.7a6 6 0 0 0 2 1.2l.4 2h3.2l.4-2a6 6 0 0 0 2-1.2l2 .7 1.6-2.8-1.6-1.3.1-1.2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></nav>`);
 document.body.append(panel);
 render(true);

@@ -27,16 +27,38 @@ A statement counts only when it is not deprecated and not marked as a trailer (P
 
 Netflix: only streaming-era ids count (8 digits starting with 8, assigned since about 2014). Lower ids come from
 Netflix's DVD catalogue. In the 2026-12-03 snapshot, 5,651 of 6,458 films had a Netflix id and 759 of them were
-streaming-era. YouTube ids mostly point at YouTube Movies pages to rent or buy, so YouTube is marked `rent` in
-`app/lib/services.js`: its films rank below films included in a subscription, and their reason ends "rent or buy".
+streaming-era. YouTube ids mostly point at YouTube Movies pages to rent or buy, so a Wikidata YouTube id is a
+`rent` offer.
 
-Counts per service in that snapshot: Netflix 759, Prime Video 352, Hulu 704, Disney+ 690, YouTube 1,430, Plex 0.
+Counts per service in that snapshot: Netflix 759, Prime Video 352, Hulu 704, Disney+ 690 (all `listed`),
+YouTube 1,430 (`rent`), Plex 0.
 
 Limits: a catalogue id says the service lists or listed the title somewhere. It is not regional availability, it
-can be stale, and it does not separate subscription from rental. TMDB's `/movie/{id}/watch/providers` (JustWatch
-data, US flatrate) is the better source and the service registry carries TMDB provider ids (Netflix 8, Prime
-Video 9, Hulu 15, Disney+ 337, YouTube 192) for it. It needs a TMDB API key, which this build does not have. When
-it is added, the key stays server-side and TMDB and JustWatch are credited per their terms.
+can be stale, and it does not separate subscription from rental. So without TMDB data every such offer is
+`listed`, and the app says "listed on <service>, not verified streaming".
+
+## Where a film streams in the US: TMDB watch providers (JustWatch data)
+
+- Upstream: `GET https://api.themoviedb.org/3/movie/{id}/watch/providers`, fetched by
+  `scripts/fetch-tmdb-providers.mjs` for every film with a TMDB id. Needs `TMDB_API_KEY` in the environment (a v3
+  key or a v4 read token). The key is never written to the repo, the bundle or the proof.
+- Raw rows: `data/raw/tmdb-providers.jsonl`, US block only, trimmed to provider ids and names
+  (`app/lib/tmdb.js` `trimResponse`). Snapshot date and counts: `data/raw/TMDB_SNAPSHOT.json`.
+- `scripts/build-data.mjs` applies a row when it exists. TMDB then decides every service it covers (Netflix 8,
+  Prime Video 9, Hulu 15, Disney+ 337, YouTube 192): `flatrate` = included, `free`/`ads` = free, `rent`/`buy` =
+  rent. A catalogue listing TMDB does not confirm is dropped. Wikidata still supplies deep links; otherwise the link
+  is TMDB's watch page for the film.
+- Attribution, per TMDB's terms: Settings > Sources credits JustWatch and TMDB and says "This product uses the
+  TMDB API but is not endorsed or certified by TMDB."
+
+## What counts for "What to watch tonight"
+
+| offer kind | source | in the picks? | label |
+|---|---|---|---|
+| `flatrate` | TMDB | yes, +0.12 ranking bonus as verified | (none) |
+| `free` | TMDB free / ads | yes, +0.12 as verified | free |
+| `listed` | Wikidata catalogue id | yes, no bonus | "listed on X, not verified streaming" |
+| `rent` | TMDB rent/buy, Wikidata YouTube id | no: shown under "Rent elsewhere" | rent |
 
 ## Your data
 

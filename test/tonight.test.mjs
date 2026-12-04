@@ -3,11 +3,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { neighbours } from "../vendor/atlas-engine/src/core/similar.js";
 import * as J from "../app/lib/journal.js";
-import { streamsOn, available, SERVICES } from "../app/lib/services.js";
+import { streamsOn, rentsOn, available, SERVICES } from "../app/lib/services.js";
 import { tonight } from "../app/lib/taste.js";
 import { FILMS, NOW } from "./fixtures.mjs";
 
-const pick = (journal, liked = new Set()) => tonight({ films: FILMS, journal, liked, neighbours, k: 24 });
+const rank = (journal, liked = new Set()) => tonight({ films: FILMS, journal, liked, neighbours, k: 24 });
+const pick = (journal, liked) => rank(journal, liked).picks;
 
 test("provider filter: a film counts only on services that are switched on", () => {
   const f = FILMS.find((x) => x.id === "Q6");
@@ -63,19 +64,29 @@ test("switching a service off removes its films from tonight", () => {
   assert.ok(after.every((p) => !p.streams.some((s) => s.id === "netflix")));
 });
 
-test("a film in a subscription outranks a rental, and a rental says so", () => {
-  const j = J.logFilm(J.empty(), { film: "Q3", date: "2026-11-30", rating: 5 }, NOW);
+test("rent-or-buy films never enter the picks; they rank separately and say so", () => {
+  const r = rank(J.empty());
+  assert.ok(!r.picks.some((p) => p.film.id === "Q7"), "Q7 is YouTube rent only");
+  assert.deepEqual(r.rentals.map((p) => p.film.id), ["Q7"]);
+  assert.match(r.rentals[0].reason, / · rent or buy on YouTube$/);
+  assert.deepEqual(rentsOn(FILMS.find((f) => f.id === "Q7"), J.empty().services).map((s) => s.kind), ["rent"]);
+  assert.ok(r.picks.every((p) => p.streams.every((s) => s.kind !== "rent")));
+});
+
+test("a verified subscription pick outranks a catalogue listing, and a listing says it is not verified", () => {
+  // Same director and genre as Q2 (verified Hulu) for Q1; Q1 is only listed on Netflix.
+  const j = J.logFilm(J.empty(), { film: "Q6", date: "2026-11-30", rating: 5 }, NOW);
   const picks = pick(j);
-  const rental = picks.find((p) => p.film.id === "Q7"); // YouTube only
-  assert.match(rental.reason, /rent or buy$/);
-  assert.ok(picks.indexOf(rental) > picks.findIndex((p) => p.film.id === "Q6"));
-  assert.ok(!picks.find((p) => p.film.id === "Q4").reason.includes("rent"));
+  const q2 = picks.find((p) => p.film.id === "Q2"), q1 = picks.find((p) => p.film.id === "Q1");
+  assert.doesNotMatch(q2.reason, /not verified/);
+  assert.match(q1.reason, / · listed on Netflix, not verified streaming$/);
+  assert.ok(q2.score - q1.score > 0.1, "verified bonus applied");
 });
 
 test("watchlist films get a nudge and the reason says so", () => {
   let j = J.logFilm(J.empty(), { film: "Q1", date: "2026-11-30", rating: 5 }, NOW);
-  j = J.toggleWatchlist(j, "Q6");
-  const p = pick(j).find((x) => x.film.id === "Q6");
+  j = J.toggleWatchlist(j, "Q2");
+  const p = pick(j).find((x) => x.film.id === "Q2");
   assert.match(p.reason, /on your watchlist$/);
 });
 

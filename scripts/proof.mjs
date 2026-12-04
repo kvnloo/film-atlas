@@ -2,7 +2,7 @@
 // Headless proof on a live URL, with demo data only (a fresh browser, nothing of anyone's diary):
 // at 390x844 and 1440x900, log one film, add one to the watchlist, open What to watch, switch Netflix off.
 // Writes <out>/<viewport>-<step>.png and <out>/readback.json (HTTP statuses, picks before/after the toggle,
-// 3 raw Wikidata rows behind the picks' service links). Exits 1 when an acceptance check fails.
+// 3 raw provider rows behind the picks: TMDB when the build has TMDB data, else Wikidata). Exits 1 when an acceptance check fails.
 // Usage: node scripts/proof.mjs <url> <out-dir>
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -13,10 +13,15 @@ mkdirSync(out, { recursive: true });
 const VIEWPORTS = [{ id: "phone", width: 390, height: 844, mobile: true }, { id: "desktop", width: 1440, height: 900, mobile: false }];
 const failures = [];
 const check = (ok, what) => { if (!ok) failures.push(what); return ok; };
+// What the deployed build was made from decides the bar: TMDB data must yield verified US streaming picks.
+const data = await fetch(new URL("data/films.json", url)).then((r) => r.json());
+const tmdbBuild = !!data.sources?.tmdb;
+const films = new Map(data.items.map((t) => [t.id, t]));
 
 const readPicks = (page) => page.$$eval(".fa-picks > li", (lis) => lis.map((li) => ({
   id: li.dataset.film, name: li.querySelector(".fa-open b")?.textContent, reason: li.querySelector(".why")?.textContent,
   services: li.dataset.services.split(" ").filter(Boolean),
+  kinds: Object.fromEntries(li.dataset.kinds.split(" ").filter(Boolean).map((k) => k.split(":"))),
 })));
 const enabled = (page) => page.$$eval(".fa-svcs .chip.on", (bs) => bs.map((b) => b.dataset.svc));
 
@@ -89,6 +94,9 @@ async function run(browser, V) {
     check(picks.length >= 10, `${V.id}: ${picks.length} picks ${k}`);
     check(picks.every((p) => p.services.length && p.services.every((s) => svcs.includes(s))), `${V.id}: a pick ${k} is off the enabled services`);
     check(picks.every((p) => p.reason && p.reason.length > 10), `${V.id}: a pick ${k} has no reason`);
+    check(picks.every((p) => Object.values(p.kinds).every((x) => x !== "rent")), `${V.id}: a rent-only offer among the picks ${k}`);
+    // With TMDB data, the acceptance bar: every pick is US flatrate (or free) on an enabled service.
+    if (tmdbBuild) check(picks.length >= 10 && picks.every((p) => Object.values(p.kinds).some((x) => x === "flatrate" || x === "free")), `${V.id}: a pick ${k} is not TMDB-verified US streaming`);
   }
   check(!r.services_after.includes("netflix") && r.stored_services.netflix === false, `${V.id}: netflix toggle persisted`);
   check(r.picks_after.every((p) => !p.services.includes("netflix")), `${V.id}: netflix still listed after toggle`);
@@ -100,7 +108,22 @@ async function run(browser, V) {
   return r;
 }
 
-// The raw rows behind three picks' service links, straight from the Wikidata API.
+// The raw rows behind three picks' offers, straight from the source API: TMDB when the build used it (needs
+// TMDB_API_KEY in the environment; the key is never written out), else Wikidata.
+async function tmdbRows(ids) {
+  const KEY = process.env.TMDB_API_KEY, bearer = KEY?.startsWith("eyJ");
+  if (!KEY) return { endpoint: "https://api.themoviedb.org/3/movie/{id}/watch/providers", status: null, rows: [], note: "TMDB_API_KEY not set" };
+  const rows = []; let status = 200;
+  for (const id of ids) {
+    const tmdb = films.get(id)?.tmdb;
+    const res = await fetch(`https://api.themoviedb.org/3/movie/${tmdb}/watch/providers${bearer ? "" : `?api_key=${encodeURIComponent(KEY)}`}`, { headers: bearer ? { authorization: `Bearer ${KEY}` } : {} });
+    if (res.status !== 200) status = res.status;
+    const body = await res.json();
+    rows.push({ film: id, tmdb, US: body.results?.US ?? null });
+  }
+  return { endpoint: "https://api.themoviedb.org/3/movie/{id}/watch/providers", status, rows };
+}
+
 async function rawRows(ids) {
   const q = `SELECT ?f ?label ?netflix ?prime ?primeVideo ?hulu ?disney ?youtube WHERE { VALUES ?f { ${ids.map((i) => "wd:" + i).join(" ")} }
     ?f rdfs:label ?label FILTER(LANG(?label) = "en")
@@ -114,11 +137,15 @@ const browser = await chromium.launch();
 const runs = [];
 for (const V of VIEWPORTS) runs.push(await run(browser, V));
 await browser.close();
-const raw = await rawRows([...new Set(runs[0].picks_after.map((p) => p.id))].slice(0, 3));
+const ids = [...new Set(runs[0].picks_after.map((p) => p.id))].slice(0, 3);
+const raw = tmdbBuild ? await tmdbRows(ids) : await rawRows(ids);
 check(raw.status === 200 && raw.rows.length >= 3, `raw provider rows: ${raw.status} ${raw.rows.length}`);
 const readback = {
-  url, at: new Date().toISOString(),
-  provider_source: "Wikidata streaming catalogue ids (P1874 Netflix, P8055/P14440 Prime Video, P6466 Hulu, P7595 Disney+, P1651 YouTube). They record that a service lists the title; they are not TMDB/JustWatch US flatrate data, because no TMDB key was available.",
+  url, at: new Date().toISOString(), data_sources: data.sources,
+  provider_source: tmdbBuild
+    ? "TMDB watch providers, US (JustWatch data): flatrate and free count as streaming; rent and buy never enter the picks."
+    : "Wikidata streaming catalogue ids only (no TMDB key yet): picks are 'listed, not verified streaming'; YouTube ids count as rentals and never enter the picks.",
+  verified_picks: runs.map((r) => ({ viewport: r.viewport, before: r.picks_before.filter((p) => Object.values(p.kinds).some((x) => x === "flatrate" || x === "free")).length, after: r.picks_after.filter((p) => Object.values(p.kinds).some((x) => x === "flatrate" || x === "free")).length })),
   runs, raw_provider_rows: raw, failures, pass: failures.length === 0,
 };
 writeFileSync(`${out}/readback.json`, JSON.stringify(readback, null, 2) + "\n");
