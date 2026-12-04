@@ -1,7 +1,7 @@
 // Taste: how two films resemble each other (scorers for the engine's similar.js), and "what to watch tonight":
 // films on your enabled services, ranked by how close they sit to the films you rated well or liked, each with
 // the reason. Pure; the caller passes the engine's neighbours() so the browser and the tests share one copy.
-import { streamsOn } from "./services.js";
+import { KINDS, offersOn, streamsOn, rentsOn } from "./services.js";
 import { ratingOf, stars } from "./journal.js";
 
 const decade = (f) => (f.m?.year ? Math.floor(f.m.year / 10) * 10 : null);
@@ -37,14 +37,16 @@ export function seedsOf(journal, liked, byId, max = 12) {
   return [...seen.values()].slice(0, max);
 }
 
-// Tonight's picks: [{film, score, reason, seed, streams}] best first. Candidates stream on an enabled service and
-// you have not logged them. A film included in a subscription outranks one you would rent. With no seeds the list
-// ranks by prior() and says so.
-export function tonight({ films, journal, liked = new Set(), neighbours, k = 24 }) {
+// What to watch tonight, best first: {picks, rentals}, each row {film, score, reason, seed, streams}.
+// picks: films you have not logged that stream (subscription, free, or listed) on an enabled service. A pick TMDB
+// verified for the US outranks one only a catalogue lists, and a listed-only pick says so.
+// rentals: films you can only rent or buy on an enabled service, ranked the same way, never mixed into picks.
+// With no seeds both rank by prior() and say so.
+export function tonight({ films, journal, liked = new Set(), neighbours, k = 24, kRent = 6 }) {
   const byId = new Map(films.map((f) => [f.id, f]));
   const logged = new Set(journal.log.map((e) => e.film));
   const watch = new Set(journal.watchlist);
-  const pool = films.filter((f) => !logged.has(f.id) && streamsOn(f, journal.services).length);
+  const pool = films.filter((f) => !logged.has(f.id) && offersOn(f, journal.services).length);
   const seeds = seedsOf(journal, liked, byId);
   const best = new Map(); // film id -> {s, seed, why, sum}
   for (const sd of seeds) {
@@ -56,13 +58,17 @@ export function tonight({ films, journal, liked = new Set(), neighbours, k = 24 
   }
   const rows = (seeds.length ? pool.filter((f) => best.has(f.id)) : pool).map((f) => {
     const b = best.get(f.id), taste = b ? b.s + 0.1 * (b.sum - b.s) : 0;
-    const streams = streamsOn(f, journal.services), rentOnly = streams.every((s) => s.rent);
-    const score = taste + 0.15 * prior(f) + (watch.has(f.id) ? 0.1 : 0) + (rentOnly ? 0 : 0.12);
+    const streams = streamsOn(f, journal.services), rent = rentsOn(f, journal.services);
+    const verified = streams.some((s) => KINDS[s.kind].verified);
+    const score = taste + 0.15 * prior(f) + (watch.has(f.id) ? 0.1 : 0) + (verified ? 0.12 : 0);
     const because = b
       ? `Because you ${b.seed.liked && !(b.seed.rating >= 4) ? "liked" : `gave ${stars(b.seed.rating)} to`} ${b.seed.film.name}${b.why ? `: ${b.why}` : ""}`
-      : f.m?.critic != null ? `No logs yet: critics score it ${f.m.critic}/100` : "No logs yet: one of the best-known films you can stream";
-    return { film: f, score, seed: b?.seed.film.id ?? null, reason: because + (watch.has(f.id) ? " · on your watchlist" : "") + (rentOnly ? " · rent or buy" : ""), streams };
+      : f.m?.critic != null ? `No logs yet: critics score it ${f.m.critic}/100` : "No logs yet: one of the best-known films on your services";
+    const caveat = !streams.length ? ` · rent or buy on ${rent.map((s) => s.name).join(", ")}`
+      : !verified ? ` · listed on ${streams.map((s) => s.name).join(", ")}, not verified streaming` : "";
+    return { film: f, score, seed: b?.seed.film.id ?? null, reason: because + (watch.has(f.id) ? " · on your watchlist" : "") + caveat, streams: streams.length ? streams : rent };
   });
   rows.sort((a, b) => b.score - a.score || (b.film.m?.pop ?? 0) - (a.film.m?.pop ?? 0) || a.film.id.localeCompare(b.film.id));
-  return rows.slice(0, k);
+  const isPick = (r) => KINDS[r.streams[0].kind].stream;
+  return { picks: rows.filter(isPick).slice(0, k), rentals: rows.filter((r) => !isPick(r)).slice(0, kRent) };
 }

@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // data/raw/wikidata.jsonl (fetch-wikidata.mjs) -> app/data/films.json, the atlas items. Deterministic: same raw
 // file, same output. Usage: node scripts/build-data.mjs
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { SERVICES } from "../app/lib/services.js";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { SERVICES, serviceCounts } from "../app/lib/services.js";
+import { mergeOffers } from "../app/lib/tmdb.js";
 import { FAMILIES, familyOf, genreName } from "../app/lib/families.js";
 
-export function toItem(r) {
+// `providers`: tmdb id -> raw TMDB watch-provider row (data/raw/tmdb-providers.jsonl); empty without a TMDB key.
+export function toItem(r, providers = new Map()) {
   const year = r.released ? +r.released.slice(0, 4) : null;
   if (!year || !r.label) return null;
   const genres = [...new Set((r.genres ? r.genres.split("|") : []).map(genreName).filter(Boolean))].sort();
@@ -13,8 +15,9 @@ export function toItem(r) {
   const scores = Object.fromEntries((r.scores ? r.scores.split("|") : []).map((s) => s.split("=")));
   const pct = (v) => { if (!v) return null; const m = /^(\d+(?:\.\d+)?)\s*(%|\/\s*(\d+))?$/.exec(v.trim()); if (!m) return null; const x = +m[1], of = m[3] ? +m[3] : 100; return of ? Math.round((100 * x) / of) : null; };
   const mc = pct(scores.Q150248), rt = pct(scores.Q105584);
-  const on = {};
-  for (const s of SERVICES) for (const [p, fmt] of Object.entries(s.wikidata)) if (r[p] && !on[s.id] && (!s.ids || s.ids.test(r[p]))) on[s.id] = fmt.replace("$1", encodeURIComponent(r[p]));
+  const listed = {};
+  for (const s of SERVICES) for (const [p, fmt] of Object.entries(s.wikidata)) if (r[p] && !listed[s.id] && (!s.ids || s.ids.test(r[p]))) listed[s.id] = { href: fmt.replace("$1", encodeURIComponent(r[p])), kind: s.wikidataKind ?? "listed" };
+  const on = mergeOffers(listed, r.tmdb ? providers.get(String(r.tmdb)) : null);
   const fam = familyOf(genres);
   const decade = Math.floor(year / 10) * 10;
   return {
@@ -30,8 +33,8 @@ export function toItem(r) {
 
 // Ring 3 is the director, but only where they have 2+ films in that family and decade; the rest share one wedge,
 // so the outer ring stays readable.
-export function buildItems(rows) {
-  const items = rows.map(toItem).filter(Boolean);
+export function buildItems(rows, providers = new Map()) {
+  const items = rows.map((r) => toItem(r, providers)).filter(Boolean);
   const n = new Map();
   for (const t of items) { const k = `${t.path[0][0]}|${t.path[1][0]}|${t.path[2][0]}`; n.set(k, (n.get(k) ?? 0) + 1); }
   for (const t of items) if (n.get(`${t.path[0][0]}|${t.path[1][0]}|${t.path[2][0]}`) < 2) t.path[2] = ["other", "Other directors"];
@@ -43,9 +46,15 @@ export function buildItems(rows) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const rows = readFileSync("data/raw/wikidata.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const snap = JSON.parse(readFileSync("data/raw/SNAPSHOT.json", "utf8"));
-  const items = buildItems(rows);
+  const sources = { wikidata: `Wikidata (CC0), snapshot ${snap.fetched}` };
+  const providers = new Map();
+  if (existsSync("data/raw/tmdb-providers.jsonl")) {
+    for (const l of readFileSync("data/raw/tmdb-providers.jsonl", "utf8").split("\n")) if (l) { const p = JSON.parse(l); providers.set(p.tmdb, p); }
+    sources.tmdb = `TMDB watch providers, US (JustWatch data), snapshot ${JSON.parse(readFileSync("data/raw/TMDB_SNAPSHOT.json", "utf8")).fetched}`;
+  }
+  const items = buildItems(rows, providers);
   mkdirSync("app/data", { recursive: true });
-  writeFileSync("app/data/films.json", JSON.stringify({ version: 1, built: snap.fetched, sources: { wikidata: `Wikidata (CC0), snapshot ${snap.fetched}` }, items }));
-  const by = Object.fromEntries(SERVICES.map((s) => [s.id, items.filter((t) => t.on[s.id]).length]));
-  console.log(`app/data/films.json: ${items.length} films; listed on ${JSON.stringify(by)}`);
+  writeFileSync("app/data/films.json", JSON.stringify({ version: 2, built: snap.fetched, sources, items }));
+  const by = Object.fromEntries(SERVICES.map((s) => [s.id, serviceCounts(items, s.id)]));
+  console.log(`app/data/films.json: ${items.length} films, ${providers.size} TMDB provider rows; offers ${JSON.stringify(by)}`);
 }
