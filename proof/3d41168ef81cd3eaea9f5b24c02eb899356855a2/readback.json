@@ -1,0 +1,1255 @@
+{
+  "url": "https://film-atlas-snowy.vercel.app/",
+  "at": "2026-12-04T07:57:43.532Z",
+  "data_sources": {
+    "wikidata": "Wikidata (CC0), snapshot 2026-12-03"
+  },
+  "provider_source": "Wikidata streaming catalogue ids only (no TMDB key yet): picks are 'listed, not verified streaming'; YouTube ids count as rentals and never enter the picks.",
+  "verified_picks": [
+    {
+      "viewport": "390x844",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "viewport": "1440x900",
+      "before": 0,
+      "after": 0
+    }
+  ],
+  "runs": [
+    {
+      "viewport": "390x844",
+      "http": {
+        "page": 200,
+        "data": 200
+      },
+      "films": 6458,
+      "logged": [
+        {
+          "film": "Q1193261",
+          "date": "2026-12-04",
+          "rating": 4.5,
+          "liked": true,
+          "review": "Demo entry for the proof run."
+        }
+      ],
+      "watchlist": [
+        "Q463832"
+      ],
+      "services_before": [
+        "netflix",
+        "prime",
+        "hulu",
+        "disney",
+        "youtube",
+        "plex"
+      ],
+      "picks_before": [
+        {
+          "id": "Q4430",
+          "name": "Cleopatra",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q463832",
+          "name": "The Insider",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · on your watchlist · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q382307",
+          "name": "Gilda",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q1347783",
+          "name": "Niagara",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q472600",
+          "name": "The Diving Bell and the Butterfly",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q1214303",
+          "name": "The Lady from Shanghai",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q663528",
+          "name": "Searching for Bobby Fischer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q22001133",
+          "name": "The Favourite",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q16028723",
+          "name": "Mr. Turner",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q59318",
+          "name": "Johnny Guitar",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q22350767",
+          "name": "Jackie",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q22908422",
+          "name": "First They Killed My Father",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q56419916",
+          "name": "Just Mercy",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q83656",
+          "name": "Kinsey",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q780350",
+          "name": "Viva Zapata!",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q3381163",
+          "name": "Philomena",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q25136465",
+          "name": "Stronger",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q610339",
+          "name": "Antwone Fisher",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q25136220",
+          "name": "Fences",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Netflix, Hulu, not verified streaming",
+          "services": [
+            "netflix",
+            "hulu"
+          ],
+          "kinds": {
+            "netflix": "listed",
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q1166180",
+          "name": "Julia",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q20022670",
+          "name": "The Birth of a Nation",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q23755544",
+          "name": "Hidden Figures",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, Disney+, not verified streaming",
+          "services": [
+            "netflix",
+            "disney"
+          ],
+          "kinds": {
+            "netflix": "listed",
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q20031748",
+          "name": "The Founder",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q27703147",
+          "name": "Goodbye Christopher Robin",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        }
+      ],
+      "services_after": [
+        "prime",
+        "hulu",
+        "disney",
+        "youtube",
+        "plex"
+      ],
+      "picks_after": [
+        {
+          "id": "Q4430",
+          "name": "Cleopatra",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q463832",
+          "name": "The Insider",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · on your watchlist · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q382307",
+          "name": "Gilda",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q1347783",
+          "name": "Niagara",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q472600",
+          "name": "The Diving Bell and the Butterfly",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q1214303",
+          "name": "The Lady from Shanghai",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q663528",
+          "name": "Searching for Bobby Fischer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q22001133",
+          "name": "The Favourite",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q59318",
+          "name": "Johnny Guitar",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q83656",
+          "name": "Kinsey",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q780350",
+          "name": "Viva Zapata!",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q3381163",
+          "name": "Philomena",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q25136465",
+          "name": "Stronger",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q610339",
+          "name": "Antwone Fisher",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q25136220",
+          "name": "Fences",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q1166180",
+          "name": "Julia",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q23755544",
+          "name": "Hidden Figures",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q27703147",
+          "name": "Goodbye Christopher Robin",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q810441",
+          "name": "Basquiat",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q67171095",
+          "name": "The Electrical Life of Louis Wain",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q850276",
+          "name": "Conviction",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q35738",
+          "name": "Frida",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q3521646",
+          "name": "The Look of Love",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q28047662",
+          "name": "Tom of Finland",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        }
+      ],
+      "stored_services": {
+        "netflix": false,
+        "prime": true,
+        "hulu": true,
+        "disney": true,
+        "youtube": true,
+        "plex": true
+      },
+      "page_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "http": {
+        "page": 200,
+        "data": 200
+      },
+      "films": 6458,
+      "logged": [
+        {
+          "film": "Q1193261",
+          "date": "2026-12-04",
+          "rating": 4.5,
+          "liked": true,
+          "review": "Demo entry for the proof run."
+        }
+      ],
+      "watchlist": [
+        "Q463832"
+      ],
+      "services_before": [
+        "netflix",
+        "prime",
+        "hulu",
+        "disney",
+        "youtube",
+        "plex"
+      ],
+      "picks_before": [
+        {
+          "id": "Q4430",
+          "name": "Cleopatra",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q463832",
+          "name": "The Insider",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · on your watchlist · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q382307",
+          "name": "Gilda",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q1347783",
+          "name": "Niagara",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q472600",
+          "name": "The Diving Bell and the Butterfly",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q1214303",
+          "name": "The Lady from Shanghai",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q663528",
+          "name": "Searching for Bobby Fischer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q22001133",
+          "name": "The Favourite",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q16028723",
+          "name": "Mr. Turner",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q59318",
+          "name": "Johnny Guitar",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q22350767",
+          "name": "Jackie",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q22908422",
+          "name": "First They Killed My Father",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q56419916",
+          "name": "Just Mercy",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q83656",
+          "name": "Kinsey",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q780350",
+          "name": "Viva Zapata!",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q3381163",
+          "name": "Philomena",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q25136465",
+          "name": "Stronger",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q610339",
+          "name": "Antwone Fisher",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q25136220",
+          "name": "Fences",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Netflix, Hulu, not verified streaming",
+          "services": [
+            "netflix",
+            "hulu"
+          ],
+          "kinds": {
+            "netflix": "listed",
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q1166180",
+          "name": "Julia",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q20022670",
+          "name": "The Birth of a Nation",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q23755544",
+          "name": "Hidden Figures",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, Disney+, not verified streaming",
+          "services": [
+            "netflix",
+            "disney"
+          ],
+          "kinds": {
+            "netflix": "listed",
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q20031748",
+          "name": "The Founder",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Netflix, not verified streaming",
+          "services": [
+            "netflix"
+          ],
+          "kinds": {
+            "netflix": "listed"
+          }
+        },
+        {
+          "id": "Q27703147",
+          "name": "Goodbye Christopher Robin",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        }
+      ],
+      "services_after": [
+        "prime",
+        "hulu",
+        "disney",
+        "youtube",
+        "plex"
+      ],
+      "picks_after": [
+        {
+          "id": "Q4430",
+          "name": "Cleopatra",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also directed by Joseph L. Mankiewicz · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q463832",
+          "name": "The Insider",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · on your watchlist · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q382307",
+          "name": "Gilda",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q1347783",
+          "name": "Niagara",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q472600",
+          "name": "The Diving Bell and the Butterfly",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q1214303",
+          "name": "The Lady from Shanghai",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q663528",
+          "name": "Searching for Bobby Fischer",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q22001133",
+          "name": "The Favourite",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q59318",
+          "name": "Johnny Guitar",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q83656",
+          "name": "Kinsey",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q780350",
+          "name": "Viva Zapata!",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: also from the 1950s · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q3381163",
+          "name": "Philomena",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q25136465",
+          "name": "Stronger",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q610339",
+          "name": "Antwone Fisher",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q25136220",
+          "name": "Fences",
+          "reason": "Because you gave ★★★★½ to 5 Fingers · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q1166180",
+          "name": "Julia",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q23755544",
+          "name": "Hidden Figures",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q27703147",
+          "name": "Goodbye Christopher Robin",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q810441",
+          "name": "Basquiat",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q67171095",
+          "name": "The Electrical Life of Louis Wain",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Prime Video, not verified streaming",
+          "services": [
+            "prime"
+          ],
+          "kinds": {
+            "prime": "listed"
+          }
+        },
+        {
+          "id": "Q850276",
+          "name": "Conviction",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Disney+, not verified streaming",
+          "services": [
+            "disney"
+          ],
+          "kinds": {
+            "disney": "listed"
+          }
+        },
+        {
+          "id": "Q35738",
+          "name": "Frida",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q3521646",
+          "name": "The Look of Love",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        },
+        {
+          "id": "Q28047662",
+          "name": "Tom of Finland",
+          "reason": "Because you gave ★★★★½ to 5 Fingers: shares biographical + drama · listed on Hulu, not verified streaming",
+          "services": [
+            "hulu"
+          ],
+          "kinds": {
+            "hulu": "listed"
+          }
+        }
+      ],
+      "stored_services": {
+        "netflix": false,
+        "prime": true,
+        "hulu": true,
+        "disney": true,
+        "youtube": true,
+        "plex": true
+      },
+      "page_errors": []
+    }
+  ],
+  "raw_provider_rows": {
+    "endpoint": "https://query.wikidata.org/sparql",
+    "status": 200,
+    "rows": [
+      {
+        "f": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q463832"
+        },
+        "label": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "The Insider"
+        },
+        "netflix": {
+          "type": "literal",
+          "value": "27447400"
+        },
+        "disney": {
+          "type": "literal",
+          "value": "TV7K6c3Zwal6"
+        }
+      },
+      {
+        "f": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q4430"
+        },
+        "label": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Cleopatra"
+        },
+        "netflix": {
+          "type": "literal",
+          "value": "60011693"
+        },
+        "disney": {
+          "type": "literal",
+          "value": "e6Itr0xV9FMg"
+        },
+        "youtube": {
+          "type": "literal",
+          "value": "CRVTWcWIPP4"
+        }
+      },
+      {
+        "f": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q382307"
+        },
+        "label": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Gilda"
+        },
+        "netflix": {
+          "type": "literal",
+          "value": "542276"
+        },
+        "youtube": {
+          "type": "literal",
+          "value": "220J-fqqKrw"
+        },
+        "prime": {
+          "type": "literal",
+          "value": "B01BPUCXXA"
+        }
+      }
+    ]
+  },
+  "failures": [],
+  "pass": true
+}
