@@ -6,13 +6,16 @@
   "license": "GPL-3.0-only",
   "description": "A film diary and watchlist on atlas-engine, with a What to watch tonight list limited to your streaming services.",
   "scripts": {
+    "pretest": "test -d node_modules/atlas-engine || npm ci --no-audit --no-fund",
     "test": "node --test test/*.test.mjs",
     "data": "node scripts/fetch-wikidata.mjs && node scripts/build-data.mjs",
     "providers": "node scripts/fetch-tmdb-providers.mjs && node scripts/build-data.mjs",
-    "build": "node scripts/build-data.mjs && node vendor/atlas-engine/tools/bundle.mjs app dist",
-    "serve": "node vendor/atlas-engine/tools/serve.mjs dist 8810",
-    "vendor": "bash scripts/vendor-engine.sh",
+    "build": "node scripts/build-data.mjs && node node_modules/atlas-engine/tools/bundle.mjs app dist",
+    "serve": "node node_modules/atlas-engine/tools/serve.mjs dist 8810",
     "proof": "node scripts/proof.mjs"
+  },
+  "dependencies": {
+    "atlas-engine": "github:kvnloo/radial-atlas#3e9ba239bfdef716ce18d69b102ce276102ee29b"
   },
   "devDependencies": {
     "playwright": "1.65.2"

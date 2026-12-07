@@ -1,7 +1,7 @@
 // What to watch tonight: only films on the services you switched on, ranked by your taste, each with its reason.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { neighbours } from "../vendor/atlas-engine/src/core/similar.js";
+import { neighbours } from "atlas-engine/core/similar";
 import * as J from "../app/lib/journal.js";
 import { streamsOn, rentsOn, available, SERVICES } from "../app/lib/services.js";
 import { tonight } from "../app/lib/taste.js";

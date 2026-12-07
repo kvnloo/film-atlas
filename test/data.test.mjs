@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { validateAdapter, validateItems } from "../vendor/atlas-engine/src/core/adapter.js";
+import { validateAdapter, validateItems } from "atlas-engine/core/adapter";
 import { makeAdapter } from "../app/adapter.js";
 import { parseCSV, importLetterboxd, kindOf } from "../app/lib/letterboxd.js";
 import { buildItems, toItem } from "../scripts/build-data.mjs";
